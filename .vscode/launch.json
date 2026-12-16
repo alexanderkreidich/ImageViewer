@@ -1,0 +1,23 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Просмотрщик",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "build",
+      "program": "${workspaceFolder}/src/ImageViewer.Desktop/bin/Debug/net10.0/imgview.dll",
+      "args": ["samples/01-sunrise.jpg", "--windowed", "--panel"],
+      "cwd": "${workspaceFolder}"
+    },
+    {
+      "name": "Консоль: список образцов",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "build",
+      "program": "${workspaceFolder}/src/ImageViewer.Cli/bin/Debug/net10.0/imgview-cli.dll",
+      "args": ["list", "samples"],
+      "cwd": "${workspaceFolder}"
+    }
+  ]
+}

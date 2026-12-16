@@ -1,0 +1,28 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="ImageViewer.Desktop.Dialogs.HelpDialog"
+             MaxWidth="960" Margin="24">
+  <Border Classes="panel" Padding="24">
+    <DockPanel>
+      <TextBlock DockPanel.Dock="Top" Classes="title" Text="Справка" />
+      <Button x:Name="CloseButton" DockPanel.Dock="Bottom" Content="Закрыть" Classes="accent"
+              IsCancel="True" IsDefault="True" HorizontalAlignment="Right" Margin="0,16,0,0" />
+      <ScrollViewer x:Name="Scroll">
+        <StackPanel Margin="0,0,16,0">
+          <Grid ColumnDefinitions="*,32,*">
+            <StackPanel x:Name="LeftColumn" />
+            <StackPanel x:Name="RightColumn" Grid.Column="2" />
+          </Grid>
+          <TextBlock Classes="section" Text="Мышь и тачпад" />
+          <TextBlock TextWrapping="Wrap"
+                     Text="Колесо или жест сведения меняют масштаб в точке под курсором. Перетаскивание двигает изображение. Двойной щелчок переключает 100% и исходный вид. Правая кнопка открывает меню." />
+          <TextBlock Classes="section" Text="Параметры командной строки" />
+          <TextBlock Classes="secondary" Text="imgview [файл или папка] [параметры]" Margin="0,0,0,4" />
+          <StackPanel x:Name="OptionsList" />
+          <TextBlock Classes="section" Text="Форматы" />
+          <TextBlock x:Name="FormatsText" TextWrapping="Wrap" />
+        </StackPanel>
+      </ScrollViewer>
+    </DockPanel>
+  </Border>
+</UserControl>

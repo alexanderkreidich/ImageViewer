@@ -1,0 +1,91 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="using:ImageViewer.Desktop.Controls"
+             xmlns:metadata="using:ImageViewer.Core.Metadata"
+             x:Class="ImageViewer.Desktop.Controls.FilePanel"
+             x:DataType="controls:FilePanelModel"
+             Width="400" FontSize="12">
+
+  <UserControl.Styles>
+    <Style Selector="TextBlock.label">
+      <Setter Property="Foreground" Value="{DynamicResource SecondaryText}" />
+      <Setter Property="HorizontalAlignment" Value="Right" />
+      <Setter Property="Margin" Value="0,2,8,2" />
+    </Style>
+    <Style Selector="TextBlock.value">
+      <Setter Property="TextWrapping" Value="Wrap" />
+      <Setter Property="Margin" Value="0,2" />
+    </Style>
+    <Style Selector="TabItem">
+      <Setter Property="FontSize" Value="13" />
+      <Setter Property="Focusable" Value="False" />
+    </Style>
+  </UserControl.Styles>
+
+  <Border Classes="panel">
+    <DockPanel>
+      <Border x:Name="Header" DockPanel.Dock="Top" Padding="14,10" Background="Transparent" Cursor="SizeAll">
+        <TextBlock Text="Атрибуты файла" FontWeight="SemiBold" FontSize="13" />
+      </Border>
+
+      <TextBlock x:Name="CacheText" DockPanel.Dock="Bottom" Classes="secondary" Margin="14,6,14,10" FontSize="11" />
+
+      <Grid DockPanel.Dock="Top" Margin="14,0" IsVisible="{Binding Converter={x:Static ObjectConverters.IsNotNull}}"
+            ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto">
+        <TextBlock Classes="label" Text="Имя файла:" />
+        <TextBlock Grid.Column="1" Classes="value">
+          <Run Text="{Binding FileName, Mode=OneWay}" FontWeight="SemiBold" />
+          <Run Text="{Binding Position, Mode=OneWay}" />
+        </TextBlock>
+        <TextBlock Grid.Row="1" Classes="label" Text="Путь:" />
+        <TextBlock Grid.Row="1" Grid.Column="1" Classes="value" Text="{Binding DirectoryPath}" />
+        <TextBlock Grid.Row="2" Classes="label" Text="Тип:" />
+        <TextBlock Grid.Row="2" Grid.Column="1" Classes="value" Text="{Binding Type}" />
+        <TextBlock Grid.Row="3" Classes="label" Text="Размер:" />
+        <TextBlock Grid.Row="3" Grid.Column="1" Classes="value" Text="{Binding FileSize}" />
+        <TextBlock Grid.Row="4" Classes="label" Text="Дата и время:" />
+        <TextBlock Grid.Row="4" Grid.Column="1" Classes="value" Text="{Binding Modified}" />
+        <TextBlock Grid.Row="5" Classes="label" Text="Атрибуты:" />
+        <TextBlock Grid.Row="5" Grid.Column="1" Classes="value" Text="{Binding Dimensions}" />
+        <TextBlock Grid.Row="6" Classes="label" Text="При печати:" />
+        <TextBlock Grid.Row="6" Grid.Column="1" Classes="value" Text="{Binding Print}" />
+        <TextBlock Grid.Row="7" Classes="label" Text="Профиль цвета:" />
+        <TextBlock Grid.Row="7" Grid.Column="1" Classes="value" Text="{Binding ColorProfile}" />
+      </Grid>
+
+      <TabControl x:Name="Tabs" Margin="6,6,6,0" Height="300"
+                  IsVisible="{Binding Converter={x:Static ObjectConverters.IsNotNull}}">
+        <TabItem Header="EXIF">
+          <Panel>
+            <TextBlock Classes="secondary" Text="В файле нет EXIF." Margin="8" IsVisible="{Binding HasNoExif}" />
+            <ScrollViewer>
+              <ItemsControl ItemsSource="{Binding Exif}">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate x:DataType="metadata:ExifItem">
+                    <Border BorderBrush="{DynamicResource PanelStripe}" BorderThickness="0,0,0,1">
+                      <Grid ColumnDefinitions="150,*" Margin="8,3">
+                        <TextBlock Classes="secondary" Text="{Binding Name}" TextWrapping="Wrap" />
+                        <TextBlock Grid.Column="1" Text="{Binding Value}" TextWrapping="Wrap" />
+                      </Grid>
+                    </Border>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+            </ScrollViewer>
+          </Panel>
+        </TabItem>
+        <TabItem Header="Гистограмма">
+          <DockPanel Margin="8">
+            <TextBlock DockPanel.Dock="Bottom" Classes="secondary" Text="{Binding Brightness}" Margin="0,6,0,0" />
+            <controls:HistogramView Histogram="{Binding Histogram}" />
+          </DockPanel>
+        </TabItem>
+        <TabItem Header="Комментарий">
+          <ScrollViewer>
+            <TextBlock Text="{Binding Comment}" TextWrapping="Wrap" Margin="8" />
+          </ScrollViewer>
+        </TabItem>
+      </TabControl>
+    </DockPanel>
+  </Border>
+</UserControl>

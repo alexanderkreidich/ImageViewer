@@ -1,0 +1,27 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="using:ImageViewer.Desktop.Controls"
+        x:Class="ImageViewer.Desktop.MainWindow"
+        Title="ImageViewer" Icon="/Assets/icon.ico" Width="1280" Height="800" MinWidth="480" MinHeight="320"
+        WindowStartupLocation="CenterScreen" Background="Black">
+  <Panel>
+    <controls:ImageCanvas x:Name="Canvas" />
+
+    <TextBlock x:Name="MessageText" HorizontalAlignment="Center" VerticalAlignment="Center" TextAlignment="Center"
+               TextWrapping="Wrap" MaxWidth="640" FontSize="16" LineHeight="26" IsHitTestVisible="False" />
+
+    <Border x:Name="InfoLine" HorizontalAlignment="Left" VerticalAlignment="Top" Background="#B0000000"
+            Padding="8,3" IsHitTestVisible="False">
+      <TextBlock x:Name="InfoText" FontFamily="Verdana, Inter" FontSize="13" />
+    </Border>
+
+    <controls:FilePanel x:Name="FilePanel" IsVisible="False" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="16" />
+
+    <Border x:Name="Toast" Classes="panel" Padding="16,10" HorizontalAlignment="Center" VerticalAlignment="Bottom"
+            Margin="24,24,24,48" MaxWidth="640" IsVisible="False" IsHitTestVisible="False">
+      <TextBlock x:Name="ToastText" TextWrapping="Wrap" />
+    </Border>
+
+    <Panel x:Name="Overlay" Background="#80000000" IsVisible="False" />
+  </Panel>
+</Window>

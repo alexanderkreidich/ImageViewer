@@ -1,0 +1,19 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="ImageViewer.Desktop.Dialogs.RenameDialog"
+             Width="480">
+  <Border Classes="panel" Padding="24">
+    <StackPanel Spacing="16">
+      <TextBlock Classes="title" Text="Переименовать файл" />
+      <DockPanel>
+        <TextBlock x:Name="ExtensionText" DockPanel.Dock="Right" Classes="secondary" VerticalAlignment="Center" Margin="8,0,0,0" />
+        <TextBox x:Name="NameBox" />
+      </DockPanel>
+      <TextBlock x:Name="ErrorText" Foreground="#FF6B6B" TextWrapping="Wrap" IsVisible="False" />
+      <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right">
+        <Button x:Name="CancelButton" Content="Отмена" IsCancel="True" />
+        <Button x:Name="AcceptButton" Content="Переименовать" Classes="accent" IsDefault="True" />
+      </StackPanel>
+    </StackPanel>
+  </Border>
+</UserControl>

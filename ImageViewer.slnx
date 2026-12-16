@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/ImageViewer.Cli/ImageViewer.Cli.csproj" />
+    <Project Path="src/ImageViewer.Core/ImageViewer.Core.csproj" />
+    <Project Path="src/ImageViewer.Desktop/ImageViewer.Desktop.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/ImageViewer.Tests/ImageViewer.Tests.csproj" />
+  </Folder>
+</Solution>
