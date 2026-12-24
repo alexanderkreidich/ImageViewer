@@ -42,7 +42,7 @@ public sealed record ViewerOptions
     /// <summary>Все параметры. Из этого списка строится и разбор, и справка.</summary>
     public static IReadOnlyList<OptionInfo> All { get; } =
     [
-        new("--state", "<файл>", "открыть сохранённое состояние приложения")
+        new("--state", "<файл>", "открыть сохранённое состояние, а если указан и файл, показать его в том же виде")
         {
             Apply = (options, value) => options with { StatePath = value },
         },

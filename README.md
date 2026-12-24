@@ -71,20 +71,24 @@ dotnet run --project src/ImageViewer.Cli -- list samples
 dotnet run --project src/ImageViewer.Cli -- info samples/04-night.heic
 dotnet run --project src/ImageViewer.Cli -- histogram samples/01-sunrise.jpg
 dotnet run --project src/ImageViewer.Cli -- bench samples
+dotnet run --project src/ImageViewer.Cli -- open samples/01-sunrise.jpg
 ```
+
+`open` запускает графическое приложение и показывает файл в том виде, в каком программу закрыли: в окне или на весь экран, с панелью и строкой информации или без них, с тем же порядком файлов. Масштаб и поворот восстанавливаются, только если это тот же файл.
 
 Готовые примеры с выводом: [demo/demo.ipynb](demo/demo.ipynb).
 
 ### Установка
 
-Чтобы запускать программу по имени, соберите её в папку из `PATH`, например в `~/.local/bin`:
+Чтобы запускать программы по имени, соберите обе в одну папку из `PATH`, например в `~/.local/bin`:
 
 ```bash
 dotnet publish src/ImageViewer.Cli -c Release -r osx-arm64 --self-contained -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:DebugType=none -o ~/.local/bin
+dotnet publish src/ImageViewer.Desktop -c Release -r osx-arm64 --self-contained -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:DebugType=none -o ~/.local/bin
 imgview-cli list samples
 ```
 
-Получится один файл, которому не нужен установленный .NET. `osx-arm64` — это Mac с Apple Silicon, для других систем укажите `osx-x64`, `linux-x64` или `win-x64`. После изменений в коде команду нужно повторить.
+Получатся два файла, `imgview-cli` и `imgview`, которым не нужен установленный .NET. `osx-arm64` — это Mac с Apple Silicon, для других систем укажите `osx-x64`, `linux-x64` или `win-x64`. После изменений в коде команды нужно повторить.
 
 ## Устройство
 
@@ -123,7 +127,7 @@ demo/                     ноутбук с примерами запуска
 
 ### Настройки и состояние
 
-Настройки (F12) и последнее состояние хранятся в папке данных пользователя: `%APPDATA%\ImageViewer` в Windows, `~/Library/Application Support/ImageViewer` в macOS, `~/.config/ImageViewer` в Linux. При запуске без файла программа возвращается туда, где её закрыли. Ctrl+S сохраняет состояние в отдельный файл, который открывается через Ctrl+L или `--state`.
+Настройки (F12) и последнее состояние хранятся в папке данных пользователя: `%APPDATA%\ImageViewer` в Windows, `~/Library/Application Support/ImageViewer` в macOS, `~/.config/ImageViewer` в Linux. При запуске без файла программа возвращается туда, где её закрыли. Ctrl+S сохраняет состояние в отдельный файл, который открывается через Ctrl+L или `--state`. Если вместе с `--state` указать файл, он откроется в том же виде.
 
 ## Тесты
 

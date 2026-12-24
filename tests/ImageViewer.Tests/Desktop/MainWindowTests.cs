@@ -276,6 +276,33 @@ public sealed class MainWindowTests : IDisposable
         Assert.True(_window.FindControl<FilePanel>("FilePanel")!.IsVisible);
     }
 
+    [AvaloniaTheory]
+    [InlineData("1.png", 5, 90)] // тот же файл: вместе с масштабом и поворотом
+    [InlineData("2.png", 1, 0)]  // другой файл: масштаб и поворот прежнего снимка ему не подходят
+    public async Task FileIsOpenedInSavedState(string file, double scale, int rotation)
+    {
+        _images.Add("2.png");
+        var path = _data.PathOf("work.imgview.json");
+        JsonFile.Save(path, new ViewerState
+        {
+            FilePath = _images.Add("1.png"),
+            SortDescending = true,
+            ZoomMode = ZoomMode.Custom,
+            Scale = 5,
+            Rotation = 90,
+            ShowInfoLine = false,
+            ShowFilePanel = true,
+        });
+
+        await LaunchAsync(_images.PathOf(file), "--state", path);
+
+        Assert.Equal(file, Engine.Current!.FileName);
+        Assert.Equal((scale, rotation), (Engine.Viewport.Scale, Engine.Viewport.Rotation));
+        Assert.True(Engine.CaptureState()!.SortDescending);
+        Assert.False(_window.FindControl<Control>("InfoLine")!.IsVisible);
+        Assert.True(_window.FindControl<FilePanel>("FilePanel")!.IsVisible);
+    }
+
     [AvaloniaFact]
     public async Task CommandLineWinsOverSavedState()
     {

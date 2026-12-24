@@ -114,7 +114,7 @@ public sealed partial class MainWindow : Window
     {
         if (_options.StatePath is { } statePath)
         {
-            await RestoreStateAsync(ApplyOptions(JsonFile.Load<ViewerState>(statePath)));
+            await RestoreStateAsync(ApplyOptions(JsonFile.Load<ViewerState>(statePath)), _options.Path);
         }
         else if (_options.Path is { } path)
         {
@@ -270,12 +270,21 @@ public sealed partial class MainWindow : Window
         }
         : null;
 
-    private async Task RestoreStateAsync(ViewerState state)
+    /// <param name="path">Файл, который нужно показать вместо записанного в состоянии.</param>
+    private async Task RestoreStateAsync(ViewerState state, string? path = null)
     {
         InfoLine.IsVisible = state.ShowInfoLine;
         FilePanel.IsVisible = state.ShowFilePanel;
         SetFullScreen(state.FullScreen);
-        await _engine.RestoreAsync(state);
+        if (path is null || Path.GetFullPath(path) == state.FilePath)
+        {
+            await _engine.RestoreAsync(state);
+            return;
+        }
+
+        // Масштаб, сдвиг и поворот относятся к прежнему снимку, другому файлу они не подходят.
+        _engine.Settings = _engine.Settings with { Sort = state.Sort, SortDescending = state.SortDescending };
+        await _engine.OpenAsync(path);
     }
 
     /// <summary>Параметры командной строки важнее того, что записано в сохранённом состоянии.</summary>

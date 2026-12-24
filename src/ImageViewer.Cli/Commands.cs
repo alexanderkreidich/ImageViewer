@@ -16,6 +16,7 @@ internal static class Commands
 
     private static readonly (string Usage, string Description)[] Help =
     [
+        ("open <файл>", "открыть в окне imgview в том виде, в каком его закрыли"),
         ("list <папка> [--sort name|date|size|type] [--desc]", "список изображений с размерами"),
         ("info <файл>", "атрибуты файла, EXIF и комментарий"),
         ("histogram <файл>", "гистограмма яркости"),
@@ -31,6 +32,9 @@ internal static class Commands
         {
             case [] or ["help" or "--help" or "-h", ..]:
                 ShowHelp();
+                return 0;
+            case ["open", var path]:
+                Open(path);
                 return 0;
             case ["list", .. var rest]:
                 List(ViewerOptions.Parse(rest));
@@ -72,6 +76,25 @@ internal static class Commands
 
         Console.WriteLine();
         Console.WriteLine("Просмотр в окне — отдельное приложение imgview, его параметры и клавиши: imgview --help");
+    }
+
+    /// <summary>Запускает графическое приложение и не ждёт, пока его закроют.</summary>
+    private static void Open(string path)
+    {
+        ImageFolder.Open(path); // об ошибке в пути лучше сообщить здесь, а не в новом окне
+
+        // Установленные программы лежат рядом, а при запуске из исходников — в папках своих проектов.
+        var application = Path.Combine(
+            AppContext.BaseDirectory.Replace("ImageViewer.Cli", "ImageViewer.Desktop"),
+            OperatingSystem.IsWindows() ? "imgview.exe" : "imgview");
+        if (!File.Exists(application))
+        {
+            throw new FileNotFoundException($"Не найдено графическое приложение: {application}");
+        }
+
+        var storage = ViewerStorage.Default;
+        string[] state = storage.LoadLastState() is null ? [] : ["--state", storage.LastStatePath];
+        Process.Start(application, [path, .. state]).Dispose();
     }
 
     private static void List(ViewerOptions options)
