@@ -22,7 +22,7 @@ internal static class Commands
         ("rename <файл> <новое имя>", "переименовать файл"),
         ("delete <файл> [--permanent]", "удалить в корзину или безвозвратно"),
         ("bench <папка> [--memory МБ] [--preload N]", "пролистать папку с предзагрузкой и без неё"),
-        ("help", "эта справка и параметры графического приложения"),
+        ("help", "эта справка"),
     ];
 
     public static async Task<int> RunAsync(string[] args)
@@ -71,8 +71,7 @@ internal static class Commands
         }
 
         Console.WriteLine();
-        Console.WriteLine("── Графическое приложение ──");
-        Console.WriteLine(ViewerOptions.HelpText());
+        Console.WriteLine("Просмотр в окне — отдельное приложение imgview, его параметры и клавиши: imgview --help");
     }
 
     private static void List(ViewerOptions options)
