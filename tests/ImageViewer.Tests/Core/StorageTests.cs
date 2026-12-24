@@ -38,8 +38,8 @@ public sealed class StorageTests : IDisposable
     {
         var entry = new ImageEntry("/photos/img20241211_656.jpg", 41_582 * 1024L, default);
 
-        var text = InfoLine.Format(entry, new ImageSize(14032, 10062), index: 46, count: 294, scale: 0.15);
+        var info = InfoLine.Create(entry, new ImageSize(14032, 10062), index: 46, count: 294, scale: 0.15);
 
-        Assert.Equal("img20241211_656.jpg  ( 14032 x 10062 = 141.19 MP  ,  41 582 KB )  [ 47 / 294 ]   15%", text);
+        Assert.Equal(new InfoLine("img20241211_656.jpg", "14032 × 10062\u2003141.19 MP\u200341 582 KB", "47 / 294", "15%"), info);
     }
 }

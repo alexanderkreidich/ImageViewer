@@ -71,10 +71,15 @@ public sealed class ViewerEngine : IDisposable
         }
     }
 
-    public string InfoText => Current is { } current
-        ? InfoLine.Format(
+    /// <summary>Сведения о текущем файле или null, если его нет.</summary>
+    public InfoLine? Info => Current is { } current
+        ? InfoLine.Create(
             current, IsLoaded ? new ImageSize(Image!.Width, Image.Height) : null, CurrentIndex, Count, Viewport.Scale)
-        : _folder is null ? "Изображение не открыто" : $"В папке нет изображений: {_folder.DirectoryPath}";
+        : null;
+
+    /// <summary>Почему нет текущего файла.</summary>
+    public string EmptyText =>
+        _folder is null ? "Изображение не открыто" : $"В папке нет изображений: {_folder.DirectoryPath}";
 
     /// <summary>Открывает файл и его папку или папку целиком.</summary>
     public Task OpenAsync(string path) => OpenAsync(path, state: null);

@@ -329,7 +329,6 @@ public sealed partial class MainWindow : Window
         var background = Color.Parse(settings.Background);
         Canvas.Background = new SolidColorBrush(background);
         Canvas.InvalidateVisual();
-        InfoText.Foreground = new SolidColorBrush(Color.Parse(settings.InfoColor));
         var isLight = ((background.R * 299) + (background.G * 587) + (background.B * 114)) / 1000 > 140;
         MessageText.Foreground = isLight ? Brushes.Black : Brushes.White;
     }
@@ -361,11 +360,11 @@ public sealed partial class MainWindow : Window
 
     private void UpdateTexts()
     {
-        InfoText.Text = _engine.InfoText;
-        InfoLine.Opacity = _engine.Current is null ? 0 : 1; // без файла тот же текст стоит по центру
+        InfoLine.DataContext = _engine.Info;
+        InfoLine.Opacity = _engine.Info is null ? 0 : 1; // IsVisible занят: строку скрывает клавиша T
         Title = _engine.Current is { } current ? $"{current.FileName} — ImageViewer" : "ImageViewer";
         MessageText.Text = _engine.Error ?? (_engine.Current is null
-            ? $"{_engine.InfoText}\nCtrl+O — открыть файл, F1 — справка"
+            ? $"{_engine.EmptyText}\nCtrl+O — открыть файл, F1 — справка"
             : "");
     }
 

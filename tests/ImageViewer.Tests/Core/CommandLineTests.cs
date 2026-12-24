@@ -13,14 +13,14 @@ public sealed class CommandLineTests
         var options = ViewerOptions.Parse(
             ["фото.jpg", "--windowed", "--theme", "light", "--sort", "date", "--desc", "--memory", "256", "--preload", "0"]);
 
-        var settings = options.ApplyTo(new ViewerSettings { InfoColor = "#123456" });
+        var settings = options.ApplyTo(new ViewerSettings { SmoothZoom = false });
 
         Assert.Equal("фото.jpg", options.Path);
         Assert.False(settings.FullScreen);
         Assert.Equal(AppTheme.Light, settings.Theme);
         Assert.Equal((SortOrder.Date, true), (settings.Sort, settings.SortDescending));
         Assert.Equal((256, 0), (settings.MemoryLimitMb, settings.PreloadRadius));
-        Assert.Equal("#123456", settings.InfoColor);
+        Assert.False(settings.SmoothZoom);
     }
 
     [Fact]

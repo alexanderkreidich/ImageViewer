@@ -18,8 +18,6 @@ public sealed partial class SettingsDialog : OverlayDialog
             (AppTheme.Dark, "Тёмная"), (AppTheme.Light, "Светлая"), (AppTheme.System, "Как в системе"));
         FillColors(BackgroundBox, settings.Background,
             ("#000000", "Чёрный"), ("#202022", "Тёмно-серый"), ("#808080", "Серый"), ("#FFFFFF", "Белый"));
-        FillColors(InfoColorBox, settings.InfoColor,
-            ("#00FF00", "Зелёный"), ("#FFFFFF", "Белый"), ("#FFD60A", "Жёлтый"), ("#64D2FF", "Голубой"));
         Fill(ZoomModeBox, settings.OpenZoomMode,
             (ZoomMode.Auto, "100%, большое — вписать"), (ZoomMode.Fit, "Всегда вписывать"),
             (ZoomMode.FitWidth, "По ширине окна"), (ZoomMode.FitHeight, "По высоте окна"),
@@ -47,7 +45,6 @@ public sealed partial class SettingsDialog : OverlayDialog
     {
         Theme = Selected<AppTheme>(ThemeBox),
         Background = Selected<string>(BackgroundBox),
-        InfoColor = Selected<string>(InfoColorBox),
         ShowInfoLine = InfoLineBox.IsChecked == true,
         ShowFilePanel = FilePanelBox.IsChecked == true,
         FullScreen = FullScreenBox.IsChecked == true,

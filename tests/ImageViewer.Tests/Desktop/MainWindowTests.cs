@@ -315,6 +315,20 @@ public sealed class MainWindowTests : IDisposable
         Assert.True(_window.FindControl<FilePanel>("FilePanel")!.IsVisible);
     }
 
+    [AvaloniaTheory]
+    [InlineData(1000)]
+    [InlineData(480)] // самое узкое окно
+    public async Task LongNameDoesNotPushInfoOutOfWindow(int width)
+    {
+        await OpenAsync(new string('я', 100) + ".png", new string('я', 100) + ".png");
+        _window.Width = width;
+        await SettleAsync();
+
+        var texts = _window.FindControl<Border>("InfoLine")!.GetVisualDescendants().OfType<TextBlock>().ToList();
+        Assert.Equal(4, texts.Count);
+        Assert.All(texts, text => Assert.InRange(text.TranslatePoint(new Point(text.Bounds.Width, 0), _window)!.Value.X, 1, width));
+    }
+
     [AvaloniaFact]
     public async Task MissingFileIsReportedInsteadOfCrash()
     {

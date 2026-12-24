@@ -43,7 +43,7 @@ public sealed class ViewerEngineTests : IDisposable
         await _engine.OpenAsync(path);
 
         var kilobytes = Math.Ceiling(new FileInfo(path).Length / 1024.0);
-        Assert.Equal($"2.png  ( 2000 x 400 = 0.80 MP  ,  {kilobytes} KB )  [ 2 / 2 ]   50%", _engine.InfoText);
+        Assert.Equal(new InfoLine("2.png", $"2000 × 400\u20030.80 MP\u2003{kilobytes} KB", "2 / 2", "50%"), _engine.Info);
     }
 
     [Fact]
@@ -75,7 +75,7 @@ public sealed class ViewerEngineTests : IDisposable
         Assert.True(_engine.IsLoaded);
         Assert.Same(image, _engine.Image);
         Assert.Equal(3, _engine.Viewport.Scale);
-        Assert.StartsWith("новое имя.png", _engine.InfoText);
+        Assert.Equal("новое имя.png", _engine.Info!.FileName);
         Assert.NotNull(await _engine.ComputeHistogramAsync());
         Assert.Equal(1, _engine.CacheStatistics.Misses);
     }
@@ -92,7 +92,8 @@ public sealed class ViewerEngineTests : IDisposable
 
         await _engine.DeleteCurrentAsync(new PermanentFileRemover());
         Assert.Null(_engine.Image);
-        Assert.StartsWith("В папке нет изображений", _engine.InfoText);
+        Assert.Null(_engine.Info);
+        Assert.StartsWith("В папке нет изображений", _engine.EmptyText);
     }
 
     [Fact]

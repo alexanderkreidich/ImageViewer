@@ -1,6 +1,7 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:controls="using:ImageViewer.Desktop.Controls"
+        xmlns:viewing="using:ImageViewer.Core.Viewing"
         x:Class="ImageViewer.Desktop.MainWindow"
         Title="ImageViewer" Icon="/Assets/icon.ico" Width="1280" Height="800" MinWidth="480" MinHeight="320"
         WindowStartupLocation="CenterScreen" Background="Black">
@@ -10,9 +11,22 @@
     <TextBlock x:Name="MessageText" HorizontalAlignment="Center" VerticalAlignment="Center" TextAlignment="Center"
                TextWrapping="Wrap" MaxWidth="640" FontSize="16" LineHeight="26" IsHitTestVisible="False" />
 
-    <Border x:Name="InfoLine" HorizontalAlignment="Left" VerticalAlignment="Top" Background="#B0000000"
-            Padding="8,3" IsHitTestVisible="False">
-      <TextBlock x:Name="InfoText" FontFamily="Verdana, Inter" FontSize="13" />
+    <Border x:Name="InfoLine" x:DataType="viewing:InfoLine" Classes="panel" HorizontalAlignment="Left" VerticalAlignment="Top"
+            Margin="12" Padding="2,7" IsHitTestVisible="False" TextElement.FontSize="13" TextElement.FontFeatures="+tnum">
+      <Border.Styles>
+        <Style Selector="WrapPanel > Border">
+          <Setter Property="Padding" Value="11,0" />
+          <Setter Property="BorderBrush" Value="{DynamicResource PanelBorder}" />
+        </Style>
+      </Border.Styles>
+      <WrapPanel>
+        <Border>
+          <TextBlock Text="{Binding FileName}" FontWeight="SemiBold" MaxWidth="460" TextTrimming="PrefixCharacterEllipsis" />
+        </Border>
+        <Border BorderThickness="0,0,1,0"><TextBlock Classes="secondary" Text="{Binding Details}" /></Border>
+        <Border BorderThickness="0,0,1,0"><TextBlock Text="{Binding Position}" /></Border>
+        <Border><TextBlock Text="{Binding Scale}" /></Border>
+      </WrapPanel>
     </Border>
 
     <controls:FilePanel x:Name="FilePanel" IsVisible="False" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="16" />

@@ -7,13 +7,13 @@
     <ResourceDictionary>
       <ResourceDictionary.ThemeDictionaries>
         <ResourceDictionary x:Key="Dark">
-          <SolidColorBrush x:Key="PanelBackground" Color="#F21E1E20" />
+          <SolidColorBrush x:Key="PanelBackground" Color="#1E1E20" />
           <SolidColorBrush x:Key="PanelBorder" Color="#33FFFFFF" />
           <SolidColorBrush x:Key="PanelStripe" Color="#14FFFFFF" />
           <SolidColorBrush x:Key="SecondaryText" Color="#A8A8AD" />
         </ResourceDictionary>
         <ResourceDictionary x:Key="Light">
-          <SolidColorBrush x:Key="PanelBackground" Color="#F7F7F7F8" />
+          <SolidColorBrush x:Key="PanelBackground" Color="#F7F7F8" />
           <SolidColorBrush x:Key="PanelBorder" Color="#33000000" />
           <SolidColorBrush x:Key="PanelStripe" Color="#0F000000" />
           <SolidColorBrush x:Key="SecondaryText" Color="#5F5F66" />

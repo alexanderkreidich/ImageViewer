@@ -29,7 +29,6 @@
           <TextBlock Classes="section" Text="Внешний вид" />
           <UniformGrid Columns="2"><TextBlock Text="Тема" /><ComboBox x:Name="ThemeBox" /></UniformGrid>
           <UniformGrid Columns="2"><TextBlock Text="Фон" /><ComboBox x:Name="BackgroundBox" /></UniformGrid>
-          <UniformGrid Columns="2"><TextBlock Text="Цвет строки информации" /><ComboBox x:Name="InfoColorBox" /></UniformGrid>
           <CheckBox x:Name="InfoLineBox" Content="Показывать строку информации" />
           <CheckBox x:Name="FilePanelBox" Content="Показывать панель атрибутов при запуске" />
           <CheckBox x:Name="FullScreenBox" Content="Запускать на весь экран" />

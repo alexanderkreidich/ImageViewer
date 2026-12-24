@@ -19,9 +19,6 @@ public sealed partial record ViewerSettings
     /// <summary>Фон вокруг изображения, #RRGGBB.</summary>
     public string Background { get; init; } = "#000000";
 
-    /// <summary>Цвет строки информации, #RRGGBB.</summary>
-    public string InfoColor { get; init; } = "#00FF00";
-
     public bool ShowInfoLine { get; init; } = true;
 
     public bool ShowFilePanel { get; init; }
@@ -60,7 +57,6 @@ public sealed partial record ViewerSettings
     public ViewerSettings Normalize() => this with
     {
         Background = IsColor(Background) ? Background : "#000000",
-        InfoColor = IsColor(InfoColor) ? InfoColor : "#00FF00",
         OpenZoomMode = OpenZoomMode == ZoomMode.Custom ? ZoomMode.Auto : OpenZoomMode,
         SlideshowSeconds = Math.Clamp(SlideshowSeconds, 0.5, 3600),
         PreloadRadius = Math.Clamp(PreloadRadius, 0, 20),
