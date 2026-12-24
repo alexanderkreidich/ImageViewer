@@ -17,7 +17,7 @@ internal static class Commands
     private static readonly (string Usage, string Description)[] Help =
     [
         ("open <файл>", "открыть в окне imgview в том виде, в каком его закрыли"),
-        ("list <папка> [--sort name|date|size|type] [--desc]", "список изображений с размерами"),
+        ("list [папка] [--sort name|date|size|type] [--desc]", "список изображений с размерами, без папки — в текущей"),
         ("info <файл>", "атрибуты файла, EXIF и комментарий"),
         ("histogram <файл>", "гистограмма яркости"),
         ("rename <файл> <новое имя>", "переименовать файл"),
@@ -99,7 +99,8 @@ internal static class Commands
 
     private static void List(ViewerOptions options)
     {
-        var folder = OpenFolder(options, options.ApplyTo(new ViewerSettings()));
+        var settings = options.ApplyTo(new ViewerSettings());
+        var folder = ImageFolder.Open(options.Path ?? ".", settings.Sort, settings.SortDescending);
         var reader = new ImageFileInfoReader();
         Console.WriteLine($"{folder.DirectoryPath}: изображений — {folder.Items.Count}");
         for (var i = 0; i < folder.Items.Count; i++)
@@ -182,8 +183,9 @@ internal static class Commands
     /// <summary>Листает папку как пользователь, который смотрит каждый снимок по полсекунды.</summary>
     private static async Task BenchAsync(ViewerOptions options)
     {
+        var path = options.Path ?? throw new CommandLineException("Укажите папку с изображениями.");
         var settings = options.ApplyTo(new ViewerSettings());
-        OpenFolder(options, settings);
+        ImageFolder.Open(path); // об ошибке в пути сообщаем до заголовка таблицы
         Console.WriteLine($"{"",-18}{"среднее, мс",14}{"худшее, мс",14}{"из кэша",12}{"пик памяти, МБ",18}");
         await MeasureAsync("без предзагрузки", settings with { PreloadRadius = 0 });
         await MeasureAsync("с предзагрузкой", settings with { PreloadRadius = Math.Max(1, settings.PreloadRadius) });
@@ -192,7 +194,7 @@ internal static class Commands
         async Task MeasureAsync(string name, ViewerSettings current)
         {
             using var engine = new ViewerEngine(new MagickImageDecoder(), current);
-            await engine.OpenAsync(options.Path!);
+            await engine.OpenAsync(path);
             List<double> delays = [];
             while (engine.CurrentIndex < engine.Count - 1)
             {
@@ -210,10 +212,4 @@ internal static class Commands
                 $"{name,-18}{average,14:0.0}{worst,14:0.0}{$"{cache.Hits} / {delays.Count}",12}{cache.PeakBytes / MegaByte,18}"));
         }
     }
-
-    private static ImageFolder OpenFolder(ViewerOptions options, ViewerSettings settings) =>
-        ImageFolder.Open(
-            options.Path ?? throw new CommandLineException("Укажите папку с изображениями."),
-            settings.Sort,
-            settings.SortDescending);
 }
