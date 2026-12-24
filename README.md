@@ -75,6 +75,17 @@ dotnet run --project src/ImageViewer.Cli -- bench samples
 
 Готовые примеры с выводом: [demo/demo.ipynb](demo/demo.ipynb).
 
+### Установка
+
+Чтобы запускать программу по имени, соберите её в папку из `PATH`, например в `~/.local/bin`:
+
+```bash
+dotnet publish src/ImageViewer.Cli -c Release -r osx-arm64 --self-contained -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:DebugType=none -o ~/.local/bin
+imgview-cli list samples
+```
+
+Получится один файл, которому не нужен установленный .NET. `osx-arm64` — это Mac с Apple Silicon, для других систем укажите `osx-x64`, `linux-x64` или `win-x64`. После изменений в коде команду нужно повторить.
+
 ## Устройство
 
 ```
