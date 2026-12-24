@@ -12,7 +12,7 @@ try
 catch (CommandLineException exception)
 {
     Console.Error.WriteLine(exception.Message);
-    Console.Error.WriteLine("Справка: imgview-cli help");
+    Console.Error.WriteLine("Справка: imgview help");
     return 2;
 }
 catch (Exception exception) when (exception is IOException or UnauthorizedAccessException

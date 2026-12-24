@@ -17,7 +17,7 @@
           <TextBlock TextWrapping="Wrap"
                      Text="Колесо или жест сведения меняют масштаб в точке под курсором. Перетаскивание двигает изображение. Двойной щелчок переключает 100% и исходный вид. Правая кнопка открывает меню." />
           <TextBlock Classes="section" Text="Параметры командной строки" />
-          <TextBlock Classes="secondary" Text="imgview [файл или папка] [параметры]" Margin="0,0,0,4" />
+          <TextBlock Classes="secondary" Text="imgview-gui [файл или папка] [параметры]" Margin="0,0,0,4" />
           <StackPanel x:Name="OptionsList" />
           <TextBlock Classes="section" Text="Форматы" />
           <TextBlock x:Name="FormatsText" TextWrapping="Wrap" />

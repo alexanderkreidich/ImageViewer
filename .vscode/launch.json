@@ -6,7 +6,7 @@
       "type": "coreclr",
       "request": "launch",
       "preLaunchTask": "build",
-      "program": "${workspaceFolder}/src/ImageViewer.Desktop/bin/Debug/net10.0/imgview.dll",
+      "program": "${workspaceFolder}/src/ImageViewer.Desktop/bin/Debug/net10.0/imgview-gui.dll",
       "args": ["samples/01-sunrise.jpg", "--windowed", "--panel"],
       "cwd": "${workspaceFolder}"
     },
@@ -15,7 +15,7 @@
       "type": "coreclr",
       "request": "launch",
       "preLaunchTask": "build",
-      "program": "${workspaceFolder}/src/ImageViewer.Cli/bin/Debug/net10.0/imgview-cli.dll",
+      "program": "${workspaceFolder}/src/ImageViewer.Cli/bin/Debug/net10.0/imgview.dll",
       "args": ["list", "samples"],
       "cwd": "${workspaceFolder}"
     }

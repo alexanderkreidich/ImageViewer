@@ -64,7 +64,7 @@ dotnet run --project src/ImageViewer.Desktop -- samples --theme light --backgrou
 
 ## Консольное приложение
 
-`imgview-cli` выполняет операции без окна и показывает, что библиотека работает отдельно от интерфейса.
+`imgview` выполняет операции без окна и показывает, что библиотека работает отдельно от интерфейса.
 
 ```bash
 dotnet run --project src/ImageViewer.Cli -- list samples
@@ -85,10 +85,11 @@ dotnet run --project src/ImageViewer.Cli -- open samples/01-sunrise.jpg
 ```bash
 dotnet publish src/ImageViewer.Cli -c Release -r osx-arm64 --self-contained -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:DebugType=none -o ~/.local/bin
 dotnet publish src/ImageViewer.Desktop -c Release -r osx-arm64 --self-contained -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:DebugType=none -o ~/.local/bin
-imgview-cli list samples
+imgview list samples
+imgview open samples/01-sunrise.jpg
 ```
 
-Получатся два файла, `imgview-cli` и `imgview`, которым не нужен установленный .NET. `osx-arm64` — это Mac с Apple Silicon, для других систем укажите `osx-x64`, `linux-x64` или `win-x64`. После изменений в коде команды нужно повторить.
+Получатся два файла, которым не нужен установленный .NET: `imgview` и графическое приложение `imgview-gui`, его запускает `imgview open`. `osx-arm64` — это Mac с Apple Silicon, для других систем укажите `osx-x64`, `linux-x64` или `win-x64`. После изменений в коде команды нужно повторить.
 
 ## Устройство
 

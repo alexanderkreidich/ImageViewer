@@ -16,7 +16,7 @@ internal static class Commands
 
     private static readonly (string Usage, string Description)[] Help =
     [
-        ("open <файл>", "открыть в окне imgview в том виде, в каком его закрыли"),
+        ("open <файл>", "открыть в окне в том виде, в каком его закрыли"),
         ("list [папка] [--sort name|date|size|type] [--desc]", "список изображений с размерами, без папки — в текущей"),
         ("info <файл>", "атрибуты файла, EXIF и комментарий"),
         ("histogram <файл>", "гистограмма яркости"),
@@ -67,7 +67,7 @@ internal static class Commands
     {
         Console.WriteLine("Операции с изображениями в терминале.");
         Console.WriteLine();
-        Console.WriteLine("Запуск: imgview-cli <команда>");
+        Console.WriteLine("Запуск: imgview <команда>");
         Console.WriteLine();
         foreach (var (usage, description) in Help)
         {
@@ -75,7 +75,7 @@ internal static class Commands
         }
 
         Console.WriteLine();
-        Console.WriteLine("Просмотр в окне — отдельное приложение imgview, его параметры и клавиши: imgview --help");
+        Console.WriteLine("Просмотр в окне — отдельное приложение imgview-gui, его параметры и клавиши: imgview-gui --help");
     }
 
     /// <summary>Запускает графическое приложение и не ждёт, пока его закроют.</summary>
@@ -86,7 +86,7 @@ internal static class Commands
         // Установленные программы лежат рядом, а при запуске из исходников — в папках своих проектов.
         var application = Path.Combine(
             AppContext.BaseDirectory.Replace("ImageViewer.Cli", "ImageViewer.Desktop"),
-            OperatingSystem.IsWindows() ? "imgview.exe" : "imgview");
+            OperatingSystem.IsWindows() ? "imgview-gui.exe" : "imgview-gui");
         if (!File.Exists(application))
         {
             throw new FileNotFoundException($"Не найдено графическое приложение: {application}");

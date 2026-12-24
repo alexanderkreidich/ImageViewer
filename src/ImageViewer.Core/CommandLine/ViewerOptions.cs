@@ -156,7 +156,7 @@ public sealed record ViewerOptions
         var text = new StringBuilder()
             .AppendLine("Полноэкранный просмотр изображений с навигацией по папке.")
             .AppendLine()
-            .AppendLine("Запуск: imgview [файл или папка] [параметры]")
+            .AppendLine("Запуск: imgview-gui [файл или папка] [параметры]")
             .AppendLine()
             .AppendLine("Параметры:");
         foreach (var option in All)

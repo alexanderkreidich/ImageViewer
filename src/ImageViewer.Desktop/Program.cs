@@ -25,7 +25,7 @@ internal static class Program
         catch (CommandLineException exception)
         {
             Console.Error.WriteLine(exception.Message);
-            Console.Error.WriteLine("Справка: imgview --help");
+            Console.Error.WriteLine("Справка: imgview-gui --help");
             return 2;
         }
 
