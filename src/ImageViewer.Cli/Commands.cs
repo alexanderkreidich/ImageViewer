@@ -46,7 +46,7 @@ internal static class Commands
                 ShowHistogram(path);
                 return 0;
             case ["rename", var path, var newName]:
-                var renamed = ImageFolder.Open(path).RenameCurrent(newName);
+                var renamed = OpenFile(path).RenameCurrent(newName);
                 Console.WriteLine($"{Path.GetFileName(path)} → {renamed.FileName}");
                 return 0;
             case ["delete", var path]:
@@ -121,9 +121,14 @@ internal static class Commands
         }
     }
 
+    /// <summary>Открывает файл. Папку не принимает: команда молча взяла бы из неё первое изображение.</summary>
+    private static ImageFolder OpenFile(string path) => Directory.Exists(path)
+        ? throw new CommandLineException($"Нужен файл, а не папка: {path}")
+        : ImageFolder.Open(path);
+
     private static void ShowInfo(string path)
     {
-        var folder = ImageFolder.Open(path);
+        var folder = OpenFile(path);
         var info = new ImageFileInfoReader().Read(folder.Current!.FilePath);
         Print("Имя файла", $"{folder.Current.FileName}  [ {folder.CurrentIndex + 1} / {folder.Items.Count} ]");
         Print("Путь", folder.DirectoryPath);
@@ -176,7 +181,7 @@ internal static class Commands
 
     private static void Delete(string path, IFileRemover remover, string result)
     {
-        var deleted = ImageFolder.Open(path).DeleteCurrent(remover);
+        var deleted = OpenFile(path).DeleteCurrent(remover);
         Console.WriteLine($"Файл {deleted.FileName} {result}");
     }
 

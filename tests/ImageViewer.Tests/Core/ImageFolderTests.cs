@@ -19,6 +19,15 @@ public sealed class ImageFolderTests : IDisposable
     }
 
     [Fact]
+    public void HiddenFileOpenedByNameBecomesCurrent()
+    {
+        var folder = Open(".hidden.jpg", "a.jpg", ".hidden.jpg", ".other.jpg");
+
+        Assert.Equal([".hidden.jpg", "a.jpg"], Names(folder));
+        Assert.Equal(".hidden.jpg", folder.Current!.FileName);
+    }
+
+    [Fact]
     public void MovesWithinFolderAndStopsAtEdges()
     {
         var folder = Open("a.jpg", "a.jpg", "b.jpg", "c.jpg");

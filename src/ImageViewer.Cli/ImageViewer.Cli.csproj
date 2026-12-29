@@ -9,6 +9,7 @@
     <ProjectReference Include="..\ImageViewer.Core\ImageViewer.Core.csproj" />
     <!-- Команда open запускает графическое приложение. Код его не нужен, но оно должно быть собрано. -->
     <ProjectReference Include="..\ImageViewer.Desktop\ImageViewer.Desktop.csproj" ReferenceOutputAssembly="false" Private="false" />
+    <InternalsVisibleTo Include="ImageViewer.Tests" />
   </ItemGroup>
 
 </Project>
