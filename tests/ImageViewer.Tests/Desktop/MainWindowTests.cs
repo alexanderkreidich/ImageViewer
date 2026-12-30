@@ -250,14 +250,34 @@ public sealed class MainWindowTests : IDisposable
     }
 
     [AvaloniaFact]
-    public async Task ClosedWindowStateIsRestoredOnNextLaunch()
+    public async Task LaunchWithoutFileOpensCurrentFolder()
+    {
+        _images.Add("1.png");
+        _images.Add("2.png");
+        new ViewerStorage(_data.Directory).SaveLastState(new ViewerState { FilePath = _data.Add("last.png") });
+        var previous = Directory.GetCurrentDirectory();
+        Directory.SetCurrentDirectory(_images.Directory);
+        try
+        {
+            await LaunchAsync();
+        }
+        finally
+        {
+            Directory.SetCurrentDirectory(previous);
+        }
+
+        Assert.Equal(("1.png", 2), (Engine.Current!.FileName, Engine.Count));
+    }
+
+    [AvaloniaFact]
+    public async Task ClosedWindowStateCanBeOpenedAgain()
     {
         await OpenAsync("2.png", "1.png", "2.png");
         await PressAsync(PhysicalKey.Digit3);
         await PressAsync(PhysicalKey.L);
         _window.Close();
 
-        await LaunchAsync();
+        await LaunchAsync("--state", new ViewerStorage(_data.Directory).LastStatePath);
 
         Assert.Equal("2.png", Engine.Current!.FileName);
         Assert.Equal((3, 270), (Engine.Viewport.Scale, Engine.Viewport.Rotation));
@@ -306,9 +326,10 @@ public sealed class MainWindowTests : IDisposable
     [AvaloniaFact]
     public async Task CommandLineWinsOverSavedState()
     {
-        new ViewerStorage(_data.Directory).SaveLastState(new ViewerState { FilePath = _images.Add("1.png"), FullScreen = true });
+        var path = _data.PathOf("work.imgview.json");
+        JsonFile.Save(path, new ViewerState { FilePath = _images.Add("1.png"), FullScreen = true });
 
-        await LaunchAsync("--panel");
+        await LaunchAsync("--state", path, "--panel");
 
         Assert.Equal("1.png", Engine.Current!.FileName);
         Assert.Equal(WindowState.Normal, _window.WindowState);

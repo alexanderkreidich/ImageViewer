@@ -40,9 +40,6 @@ public sealed partial record ViewerSettings
 
     public bool ConfirmDelete { get; init; } = true;
 
-    /// <summary>При запуске без файла открывать то, что было открыто в прошлый раз.</summary>
-    public bool RestoreLastState { get; init; } = true;
-
     public double SlideshowSeconds { get; init; } = 4;
 
     /// <summary>Сколько соседних файлов загружать заранее с каждой стороны.</summary>
