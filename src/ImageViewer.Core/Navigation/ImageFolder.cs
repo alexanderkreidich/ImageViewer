@@ -155,8 +155,12 @@ public sealed class ImageFolder
     private void Reload(string? currentName)
     {
         var previousIndex = CurrentIndex;
+
+        // Скрытый файл, который открыли по имени, в списке нужен: иначе текущим стал бы чужой файл.
         _items = [.. new DirectoryInfo(DirectoryPath).EnumerateFiles()
-            .Where(file => ImageFormats.IsSupported(file.Name) && !file.Attributes.HasFlag(FileAttributes.Hidden))
+            .Where(file => ImageFormats.IsSupported(file.Name)
+                && (!file.Attributes.HasFlag(FileAttributes.Hidden)
+                    || SameName(file.Name, currentName ?? "", StringComparison.OrdinalIgnoreCase)))
             .Select(ImageEntry.From)];
         _items.Sort(Compare);
 

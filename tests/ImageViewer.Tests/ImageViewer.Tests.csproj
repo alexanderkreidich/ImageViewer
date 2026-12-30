@@ -15,6 +15,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\..\src\ImageViewer.Cli\ImageViewer.Cli.csproj" />
     <ProjectReference Include="..\..\src\ImageViewer.Core\ImageViewer.Core.csproj" />
     <ProjectReference Include="..\..\src\ImageViewer.Desktop\ImageViewer.Desktop.csproj" />
     <Using Include="Xunit" />
