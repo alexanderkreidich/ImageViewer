@@ -25,7 +25,7 @@ public sealed record ViewerOptions
 {
     private Func<ViewerSettings, ViewerSettings> _override = settings => settings;
 
-    /// <summary>Изображение или папка.</summary>
+    /// <summary>Изображение или папка. null — текущая папка.</summary>
     public string? Path { get; private init; }
 
     public string? StatePath { get; private init; }
@@ -157,6 +157,7 @@ public sealed record ViewerOptions
             .AppendLine("Полноэкранный просмотр изображений с навигацией по папке.")
             .AppendLine()
             .AppendLine("Запуск: imgview-gui [файл или папка] [параметры]")
+            .AppendLine("Без файла и папки открывается текущая папка.")
             .AppendLine()
             .AppendLine("Параметры:");
         foreach (var option in All)

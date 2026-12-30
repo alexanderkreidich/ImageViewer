@@ -47,7 +47,6 @@
 
           <TextBlock Classes="section" Text="Поведение" />
           <CheckBox x:Name="ConfirmBox" Content="Спрашивать перед удалением в корзину" />
-          <CheckBox x:Name="RestoreBox" Content="При запуске без файла открывать прошлое изображение" />
         </StackPanel>
       </ScrollViewer>
     </DockPanel>

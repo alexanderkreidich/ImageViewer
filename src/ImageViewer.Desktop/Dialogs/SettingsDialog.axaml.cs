@@ -32,7 +32,6 @@ public sealed partial class SettingsDialog : OverlayDialog
         DescendingBox.IsChecked = settings.SortDescending;
         WrapBox.IsChecked = settings.WrapAround;
         ConfirmBox.IsChecked = settings.ConfirmDelete;
-        RestoreBox.IsChecked = settings.RestoreLastState;
         SlideshowBox.Value = (decimal)settings.SlideshowSeconds;
         PreloadBox.Value = settings.PreloadRadius;
         MemoryBox.Value = settings.MemoryLimitMb;
@@ -54,7 +53,6 @@ public sealed partial class SettingsDialog : OverlayDialog
         SortDescending = DescendingBox.IsChecked == true,
         WrapAround = WrapBox.IsChecked == true,
         ConfirmDelete = ConfirmBox.IsChecked == true,
-        RestoreLastState = RestoreBox.IsChecked == true,
         SlideshowSeconds = (double)(SlideshowBox.Value ?? (decimal)_original.SlideshowSeconds),
         PreloadRadius = (int)(PreloadBox.Value ?? _original.PreloadRadius),
         MemoryLimitMb = (int)(MemoryBox.Value ?? _original.MemoryLimitMb),

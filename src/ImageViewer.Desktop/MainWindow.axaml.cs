@@ -116,13 +116,9 @@ public sealed partial class MainWindow : Window
         {
             await RestoreStateAsync(ApplyOptions(JsonFile.Load<ViewerState>(statePath)), _options.Path);
         }
-        else if (_options.Path is { } path)
+        else
         {
-            await _engine.OpenAsync(path);
-        }
-        else if (_engine.Settings.RestoreLastState && _storage.LoadLastState() is { } last && File.Exists(last.FilePath))
-        {
-            await RestoreStateAsync(ApplyOptions(last));
+            await _engine.OpenAsync(_options.Path ?? ".");
         }
 
         if (_options.Scale is { } scale && _engine.IsLoaded)
